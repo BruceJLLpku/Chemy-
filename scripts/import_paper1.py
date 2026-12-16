@@ -135,7 +135,13 @@ def native_blocks(chars):
     for c in sorted((c for c in chars if c['size'] >= 9.8 and c['text'].strip()),
                     key=lambda c:c['top']):
         center = (c['top']+c['bottom'])/2
-        if rows and abs(center-rows[-1]['center']) < 2.2:
+        # Mixed Latin / CJK fonts can move the glyph centre by > 2.2 pt
+        # even when their PDF text baselines coincide (e.g. 33-1-3).
+        # Never merge neighbouring lines just because a font is shorter.
+        anchor = rows[-1]['anchors'][0] if rows else None
+        aligned = (anchor is not None and 'baseline' in c and 'baseline' in anchor
+                   and abs(c['baseline'] - anchor['baseline']) < .6)
+        if rows and abs(center-rows[-1]['center']) < (4.6 if aligned else 2.2):
             rows[-1]['anchors'].append(c)
         else:
             rows.append({'center':center,'anchors':[c],'chars':[]})

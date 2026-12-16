@@ -10,8 +10,44 @@
 @media(max-width:760px){.q-title{font-size:19px}.q-body,.answer-content{font-size:17px;line-height:1.7}.data-table{font-size:13px}.equation{font-size:15px}.phase img{width:100%}.subquestions li{display:block}.route img{min-width:600px}.reaction img{min-width:540px}}
 @media print{.sidebar,.topbar,.topic-head,.answers summary,.copyright,.downloads{display:none!important}.app-main{margin:0;padding:0}.reading{max-width:none}.q-body{font-size:11pt}.question{border:0;padding-top:0}.answers{display:none}.figure,.reaction,.subquestions li{break-inside:avoid}.route img,.reaction img{min-width:0}.q-title{font-size:14pt}.data-table{font-size:10pt}}
 .source-figure{margin:17px 0 21px;overflow-x:auto;text-align:center;background:#fff}.source-figure a{display:inline-block;max-width:100%;line-height:0}.source-figure img{display:block;width:var(--figure-width);max-width:100%;height:auto;background:#fff}.source-figure a:focus-visible{outline-offset:0}.paper-notes{margin:0 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}.paper-notes>summary{padding:12px 0;cursor:pointer;color:var(--green)}.paper-notes-content{font-family:"Times New Roman","SimSun","Songti SC",serif;font-size:16px;line-height:1.7;color:var(--ink);padding:0 0 16px}.paper-notes-content p{margin:9px 0}.paper-notes-content h3{font-size:16px;margin:20px 0 8px}.question-jump{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}.question-jump a{font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:4px}.question{scroll-margin-top:20px}.q-body p strong:first-child,.answer-content p strong:first-child{margin-right:5px}
-@media(max-width:760px){.source-figure a{max-width:none}.source-figure img{width:min(var(--figure-width),620px);max-width:none}.source-figure:has(img[alt*="三角双锥"]),.source-figure:has(img[alt*="目标化合物"]){overflow:visible}.source-figure:has(img[alt*="三角双锥"]) img,.source-figure:has(img[alt*="目标化合物"]) img{max-width:100%;height:auto}.paper-notes-content{font-size:15px}}
+@media(max-width:760px){.paper-notes-content{font-size:15px}}
 @media print{.paper-notes,.question-jump{display:none!important}.source-figure{break-inside:avoid;overflow:visible}.source-figure img{max-width:100%;min-width:0}}
 /* Original source floats: only the restored floating diagrams use these rules. */
 .source-float{float:right;width:var(--source-width);max-width:45%;margin:0 0 12px 20px;overflow:visible}.source-float a,.source-float img{max-width:100%}.q-body:has(.source-float),.answer-content:has(.source-float){display:flow-root}
 @media(max-width:760px){.source-float{float:none;width:auto;max-width:100%;margin:14px 0}.source-float a,.source-float img{max-width:100%}}
+
+/* The full reaction path and all table columns must be visible before zoom. */
+.q-body,.answer-content,.q-title{overflow-wrap:anywhere}
+.q-body img,.answer-content img{cursor:zoom-in}
+#questions :is(.q-body,.answer-content) img{min-width:0;max-width:100%;height:auto}
+#questions .source-figure a,#questions .reader-image{display:inline-block;max-width:100%;line-height:0;vertical-align:middle}
+#questions .reaction .reader-image,#questions .route .reader-image{display:block;width:100%}
+.source-page{display:inline-block;color:var(--green);white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#99c8bc;margin-inline-start:6px;font-size:12px}
+.source-page:hover{text-decoration-color:currentColor}
+.reader-table{width:100%;max-width:740px;margin:1em auto;border-collapse:collapse;line-height:1.4;font-size:clamp(13px,2.9vw,17px);font-variant-numeric:tabular-nums;text-align:center}
+.reader-table th,.reader-table td{border:1px solid #cbd9d5;padding:.4em .25em}
+.reader-table th{font-weight:600;background:#eef5f3}
+.reader-table td:empty{background:#fafcfb}
+.reader-table sub,.reader-table sup{font-size:.72em}
+.reader-formula{text-align:center;font-size:1.1em}
+.reader-labels{display:flex;justify-content:space-around;max-width:731px;margin:0 auto;line-height:1.3;text-align:center}
+.reader-pair{max-width:325px;width:44%}
+.reader-caption{text-align:center;font-size:.94em;margin-top:-12px}
+.reader-emphasis{text-emphasis:dot;text-emphasis-position:under right}
+.figure-error{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font:14px/1.5 "Microsoft YaHei",sans-serif;color:var(--muted);background:#f6f9f7;border:1px dashed var(--line);padding:16px}
+.figure-viewer{padding:0;border:0;border-radius:15px;box-shadow:0 20px 70px #071a2140;width:min(1160px,96vw);max-width:96vw;height:min(900px,93vh);height:min(900px,93dvh);max-height:96dvh;color:var(--ink);background:#fff}
+.figure-viewer[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.figure-viewer::backdrop{background:#122623b8}
+body:has(.figure-viewer[open]){overflow:hidden}
+.figure-viewer header,.figure-viewer footer{display:flex;align-items:center;gap:8px;padding:12px 16px;font-size:14px}
+.figure-viewer header{justify-content:space-between;border-bottom:1px solid var(--line)}
+.figure-viewer header strong{line-height:1.45;font-size:14px}
+.figure-viewer footer{justify-content:center;border-top:1px solid var(--line)}
+.figure-viewer button,.figure-error button,.figure-viewer a{flex:none;background:white;border:1px solid #c8d9d4;border-radius:8px;min-height:40px;min-width:40px;color:var(--green);font:inherit;padding:9px 12px;cursor:pointer}
+.figure-viewer button:hover,.figure-error button:hover,.figure-viewer a:hover{background:var(--green-soft)}
+.figure-viewer button:disabled{opacity:.45;cursor:default}
+.figure-viewer [data-fit]{min-width:70px;font-variant-numeric:tabular-nums}
+.figure-stage{display:flex;min-width:0;overflow:auto;overscroll-behavior:contain;padding:12px}
+.figure-stage img{margin:auto;display:block;flex:none;max-width:none;max-height:none;height:auto;cursor:zoom-in}
+@media(max-width:450px){.figure-viewer header,.figure-viewer footer{padding:9px;gap:6px}.figure-viewer footer button,.figure-viewer footer a{padding:9px;font-size:13px}.reader-table th,.reader-table td{padding:5px 2px}}
+@media print{.figure-viewer[open],.source-page,.figure-error{display:none!important}}

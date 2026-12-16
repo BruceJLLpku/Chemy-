@@ -113,6 +113,8 @@ def scan(kind,path):
                 image_frequency[image_hashes[key]]+=1
                 images.append({k:im[k] for k in ('name','x0','x1','top','bottom','width','height')}|{'hash':image_hashes[key]})
             chars=[{k:c[k] for k in ('text','x0','x1','top','bottom','size','fontname','non_stroking_color')} for c in p.chars]
+            for char, glyph in zip(chars, p.chars):
+                char['baseline'] = p.height - glyph['matrix'][5]
             lines=rows(chars)
             paper=index_rows(lines,n,paper,starts,start_tops,headings)
             shape_keys=('x0','x1','top','bottom','width','height','stroke','fill','linewidth','non_stroking_color','stroking_color')
