@@ -35,6 +35,12 @@ const server=http.createServer((req,res)=>{
    box.innerHTML=renderQuestion(byId.get(id));
    const record=byId.get('chemy33-12-4');
    return [
+     // A missing PDF object can leave no broken URL. Check known omissions explicitly.
+     presentation['chemy40-17-1'].answer.includes('assets/proofread/chemy40-17-1-'),
+     (presentation['chemy40-1-5'].answer.match(/<table\b/g)||[]).length===2,
+     (presentation['chemy38-24-7'].answer.match(/<img [^>]*src="assets\/proofread\/chemy38-24-7-/g)||[]).length===3,
+     presentation['chemy33-17-5'].answer.includes('assets/proofread/chemy33-17-5-'),
+     presentation['chemy39-4-3'].answer.includes('assets/proofread/chemy39-4-3-'),
      main.includes('assets/proofread/'),!record.title,
      htmlText(presentation['chemy33-1-3'].body).includes('画出 A、B、C'),
      htmlText(presentation['chemy33-17-8'].body).includes('来苏糖'),

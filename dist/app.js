@@ -638,7 +638,7 @@ window.addEventListener('resize',() => { if (ready && selectedQuestions.size) up
 
 async function loadLibrary() {
   try {
-    const [data,numbering,display,edits] = await Promise.all(['questions.json','numbering.json?v=paper-type-v1','presentation.json','reader-fixes.json?v=20261217'].map(async path => {
+    const [data,numbering,display,edits] = await Promise.all(['questions.json','numbering.json?v=paper-type-v1','presentation.json','reader-fixes.json?v=20261230'].map(async path => {
       const response = await fetch(path); if (!response.ok) throw new Error('题库加载失败'); return response.json();
     }));
     applyReaderEdits(data,display,numbering,edits);
