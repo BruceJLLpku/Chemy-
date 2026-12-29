@@ -35,6 +35,10 @@ const server=http.createServer((req,res)=>{
    box.innerHTML=renderQuestion(byId.get(id));
    const record=byId.get('chemy33-12-4');
    return [
+     // The original question PDF contained D/E/X labels but neither spectrum.
+     presentation['chemy39-5-4'].body.includes('e39-p05-a04-02-7c3ecd819cef.webp'),
+     !/e39-p05-q04-0[34]-/.test(presentation['chemy39-5-4'].body),
+     presentation['chemy39-5-4'].body.includes('1-3-3-4</strong>'),
      // A missing PDF object can leave no broken URL. Check known omissions explicitly.
      presentation['chemy40-17-1'].answer.includes('assets/proofread/chemy40-17-1-'),
      (presentation['chemy40-1-5'].answer.match(/<table\b/g)||[]).length===2,
